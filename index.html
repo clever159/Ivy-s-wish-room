@@ -1,79 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>💜 蛋蛋专属小馆</title>
-    <!-- v1.1.3 - Image Optimization Final -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div id="app" class="app">
-        <!-- 顶部栏 -->
-        <header class="topbar">
-            <div class="topbar-row">
-                <div>
-                    <h1 class="shop-name">🥚蛋蛋专属小馆🥚</h1>
-                    <p class="shop-sub">只为你开 · 随叫随到 · ⭐ 永远5.0</p>
-                </div>
-                <div class="open-badge">为你接单中</div>
-            </div>
-            <nav class="tab-row">
-                <div class="tab-pill on" id="tab-order" onclick="switchTab('order')">点单</div>
-                <div class="tab-pill" id="tab-history" onclick="switchTab('history')">历史订单</div>
-            </nav>
-        </header>
-
-        <!-- 主体布局 -->
-        <div class="layout" id="order-view">
-            <!-- 左侧侧边栏 -->
-            <aside class="sidebar" id="sidebar">
-                <!-- 动态渲染分类 -->
-            </aside>
-
-            <!-- 右侧菜品列表 -->
-            <main class="main" id="main-content">
-                <!-- 动态渲染菜品 -->
-            </main>
-        </div>
-
-        <!-- 历史订单布局 -->
-        <div class="history-layout" id="history-view" style="display: none;">
-            <div class="history-header">
-                <span>已完成的投喂记录</span>
-                <button class="clear-all-btn" id="clear-history-btn" onclick="clearAllHistory()">清空记录</button>
-            </div>
-            <div id="history-list" class="history-list">
-                <!-- 动态渲染历史订单 -->
-            </div>
-        </div>
-
-        <!-- 底部栏 -->
-        <footer class="bottombar">
-            <div class="cart-wrap">
-                <span style="font-size:24px;">🛒</span>
-                <div id="total-badge" class="bdg">0</div>
-            </div>
-            <div class="mid-btns">
-                <button class="rand-btn" id="rand-btn">随机选菜</button>
-                <button class="invite-btn" id="share-btn">分享链接</button>
-            </div>
-            <button class="order-btn" id="submit-btn">下单 ↗</button>
-        </footer>
-    </div>
-
-    <!-- 弹窗模板 -->
-    <div id="modal-overlay" class="modal-overlay">
-        <div class="modal">
-            <h3 id="modal-title"></h3>
-            <div id="modal-content" class="modal-content"></div>
-            <div class="modal-footer">
-                <button id="modal-cancel">再想想</button>
-                <button id="modal-confirm">呼叫大厨</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js?v=1.1.3"></script>
-</body>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>蛋蛋专属小馆 · Ivy's Wish Room</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <header>
+    <b><i>♥</i> 蛋蛋专属小馆</b><button id="past">◷　历史订单</button>
+  </header>
+  <main>
+    <section>
+      <small>●　今日营业中</small>
+      <h1>蛋蛋，今天想要什么呀？</h1>
+      <p>只为你开的小馆，每次可以许 3 个愿。</p>
+      <button id="luck">⚄　帮我抽一个</button>
+      <button id="pet" aria-label="摸摸鸡蛋">
+        <svg viewBox="0 0 240 186">
+          <ellipse cx="121" cy="169" rx="103" ry="10" fill="#efbd8c" />
+          <g
+            stroke="#75462f"
+            stroke-width="4"
+            stroke-linejoin="round"
+            fill="#efad64"
+          >
+            <circle cx="64" cy="53" r="23" />
+            <circle cx="177" cy="53" r="23" />
+            <path
+              d="M43 96C51 9 186 6 197 96Q226 159 153 168H87Q17 161 43 96Z"
+            />
+            <path
+              fill="ivory"
+              stroke="none"
+              d="M81 88Q105 87 110 39Q120 36 130 39Q135 87 159 88C219 100 195 168 147 166H93C45 168 21 100 81 88"
+            />
+            <path
+              d="M110 91q5 9 10 0q5 9 10 0"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <path d="M117 84h6l-3 3Z" />
+            <g fill="#ffaca0" stroke="none">
+              <ellipse cx="69" cy="99" rx="13" ry="7" />
+              <ellipse cx="171" cy="99" rx="13" ry="7" />
+            </g>
+            <g fill="#523326">
+              <ellipse cx="84" cy="80" rx="5" ry="7" />
+              <ellipse cx="156" cy="80" rx="5" ry="7" />
+            </g>
+            <path
+              fill="#f5745e"
+              d="M120 167C35 118 102 92 120 119C138 92 205 118 120 167Z"
+            />
+            <g fill="#fff5dc">
+              <ellipse cx="86" cy="134" rx="14" ry="10" />
+              <ellipse cx="154" cy="134" rx="14" ry="10" />
+            </g>
+          </g>
+          <path
+            fill="#eda533"
+            d="M21 51l4 12 10 4-10 4-4 12-4-12-10-4 10-4ZM216 5l4 12 10 4-10 4-4 12-4-12-10-4 10-4Z"
+          />
+        </svg>
+      </button>
+    </section>
+    <nav></nav>
+    <h2 id="heading"></h2>
+    <div id="menu"></div>
+  </main>
+  <footer>
+    <span id="summary"></span><button id="review">查看心愿单　→</button>
+  </footer>
+  <dialog>
+    <button id="closeBox" aria-label="关闭">×</button>
+    <h2 id="titleBox"></h2>
+    <div id="bodyBox"></div>
+  </dialog>
+  <output role="status" hidden></output>
+  <script src="script.js?v=3"></script>
 </html>
